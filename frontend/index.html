@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Autenticación Segura</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Sistema de Autenticación Segura</h1>
+
+        <!-- Formulario de Registro -->
+        <div class="form-container" id="register-form">
+            <h2>Registro de Usuario</h2>
+            <div class="form-group">
+                <label for="username">Usuario:</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" required>
+            </div>
+            <button id="register-btn">Registrarse</button>
+            <p>¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+        </div>
+
+        <!-- Formulario de Login -->
+        <div class="form-container" id="login-form" style="display:none;">
+            <h2>Inicio de Sesión</h2>
+            <div class="form-group">
+                <label for="login-username">Usuario:</label>
+                <input type="text" id="login-username" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Contraseña:</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <div class="form-group" id="totp-container" style="display:none;">
+                <label for="totp-token">Código de Autenticación:</label>
+                <input type="text" id="totp-token" placeholder="6 dígitos" maxlength="6">
+                <p class="hint">Abre Google Authenticator para obtener el código</p>
+            </div>
+            <button id="login-btn">Iniciar Sesión</button>
+            <p>¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+        </div>
+
+        <!-- Configuración de Google Authenticator -->
+        <div class="form-container" id="setup-2fa" style="display:none;">
+            <h2>Configurar Google Authenticator</h2>
+            <p>Escanea este código QR con la aplicación Google Authenticator:</p>
+            <img id="qr-code" src="" alt="Código QR">
+            <p>O introduce manualmente este código:</p>
+            <div id="secret-code"></div>
+            <button id="done-2fa">Continuar</button>
+        </div>
+
+        <!-- Mensajes de resultado -->
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
